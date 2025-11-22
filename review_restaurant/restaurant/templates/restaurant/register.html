@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Foodie</title>
+</head>
+<body>
+    <h1>📝 Register Foodie Baru</h1>
+    
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <p>
+            <label>Username:</label><br>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <br><small style="color: red;">{{ form.username.errors }}</small>
+            {% endif %}
+        </p>
+        
+        <p>
+            <label>Email:</label><br>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <br><small style="color: red;">{{ form.email.errors }}</small>
+            {% endif %}
+        </p>
+        
+        <p>
+            <label>Password:</label><br>
+            {{ form.password }}
+            {% if form.password.errors %}
+                <br><small style="color: red;">{{ form.password.errors }}</small>
+            {% endif %}
+        </p>
+        
+        <p>
+            <label>Konfirmasi Password:</label><br>
+            {{ form.password_confirm }}
+            {% if form.password_confirm.errors %}
+                <br><small style="color: red;">{{ form.password_confirm.errors }}</small>
+            {% endif %}
+        </p>
+        
+        {% if form.non_field_errors %}
+            <p style="color: red;">{{ form.non_field_errors }}</p>
+        {% endif %}
+        
+        <button type="submit">Register</button>
+    </form>
+    
+    <p>Sudah punya akun? <a href="{% url 'login' %}">Login di sini</a></p>
+</body>
+</html>

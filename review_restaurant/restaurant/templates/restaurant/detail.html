@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ restaurant.nama }} - Detail</title>
+</head>
+<body>
+    <h1>{{ restaurant.nama }}</h1>
+    
+    <p><strong>Kategori:</strong> {{ restaurant.get_kategori_display }}</p>
+    <p><strong>Lokasi:</strong> {{ restaurant.lokasi }}</p>
+    <p><strong>Telp:</strong> {{ restaurant.no_telp }}</p>
+    <p><strong>Deskripsi:</strong> {{ restaurant.deskripsi }}</p>
+    
+    <hr>
+    
+    {% if request.session.username %}
+        <a href="{% url 'submit_review' restaurant.id %}">✍️ Tulis Review</a>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> untuk menulis review</p>
+    {% endif %}
+    
+    <hr>
+    
+    <h2>⭐ Reviews ({{ reviews.count }})</h2>
+    
+    {% if reviews %}
+        <ul>
+        {% for review in reviews %}
+            <li>
+                <strong>{{ review.foodie.username }}</strong> - 
+                Rating: {{ review.rating }}/5 ⭐<br>
+                {{ review.komentar }}<br>
+                <small>{{ review.waktu_review|date:"d M Y, H:i" }}</small>
+            </li>
+            <br>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Belum ada review. Jadilah yang pertama!</p>
+    {% endif %}
+    
+    <p><a href="{% url 'home' %}">← Kembali ke Home</a></p>
+</body>
+</html>

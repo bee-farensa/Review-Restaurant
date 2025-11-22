@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tulis Review - {{ restaurant.nama }}</title>
+</head>
+<body>
+    <h1>✍️ Tulis Review untuk {{ restaurant.nama }}</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <p>
+            <label>Rating:</label><br>
+            <input type="radio" name="rating" value="1" required> 1 ⭐
+            <input type="radio" name="rating" value="2"> 2 ⭐⭐
+            <input type="radio" name="rating" value="3"> 3 ⭐⭐⭐
+            <input type="radio" name="rating" value="4"> 4 ⭐⭐⭐⭐
+            <input type="radio" name="rating" value="5"> 5 ⭐⭐⭐⭐⭐
+        </p>
+        
+        <p>
+            <label>Komentar:</label><br>
+            <textarea name="komentar" rows="5" cols="50" required placeholder="Ceritakan pengalaman kamu..."></textarea>
+        </p>
+        
+        <button type="submit">Submit Review</button>
+        <a href="{% url 'restaurant_detail' restaurant.id %}">Batal</a>
+    </form>
+</body>
+</html>
